@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grafana Cloud for The Hour Glass — Executive Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #F7F8FA;
+    color: #1a1a2e;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 40px;
+    border-bottom: 3px solid #FF671D;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: #FF671D;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .header p.subtitle {
+    font-size: 16px;
+    color: #555;
+    font-weight: 400;
+  }
+
+  .header .date-line {
+    font-size: 13px;
+    color: #888;
+    margin-top: 12px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-label {
+    display: inline-block;
+    background: #FFF0E6;
+    color: #FF671D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 14px;
+  }
+
+  /* Cards */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E8EAF0;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 0;
+  }
+
+  /* Partner Banner */
+  .partner-banner {
+    background: linear-gradient(135deg, #FF671D 0%, #FF8C42 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .partner-banner .icon {
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+
+  .partner-banner .text h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+
+  .partner-banner .text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0;
+  }
+
+  /* Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Priority list */
+  .priority-item {
+    background: #FFFFFF;
+    border: 1px solid #E8EAF0;
+    border-left: 4px solid #FF671D;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+
+  .priority-item .num {
+    display: inline-block;
+    background: #FF671D;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+
+  .priority-item h4 {
+    display: inline;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+
+  .priority-item p {
+    font-size: 14px;
+    color: #555;
+    margin-top: 6px;
+    margin-bottom: 0;
+    padding-left: 36px;
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 680px) {
+    .stat-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  .stat-box {
+    background: #FFFFFF;
+    border: 1px solid #E8EAF0;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .stat-box .value {
+    font-size: 28px;
+    font-weight: 800;
+    color: #FF671D;
+    line-height: 1.1;
+  }
+
+  .stat-box .label {
+    font-size: 12px;
+    color: #777;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* Bullet list */
+  ul.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  ul.feature-list li {
+    font-size: 14px;
+    color: #444;
+    padding: 6px 0 6px 24px;
+    position: relative;
+  }
+
+  ul.feature-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #FF671D;
+    font-weight: 700;
+  }
+
+  /* Customer Reference */
+  .customer-ref {
+    background: #FFF8F3;
+    border: 1px solid #FFE0C7;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .customer-ref .ref-header {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #FF671D;
+    margin-bottom: 8px;
+  }
+
+  .customer-ref blockquote {
+    font-size: 14px;
+    color: #333;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0 0 8px 0;
+    padding: 0;
+    border: none;
+  }
+
+  .customer-ref .ref-source {
+    font-size: 12px;
+    color: #888;
+    font-weight: 600;
+  }
+
+  .customer-ref .ref-source a {
+    color: #FF671D;
+    text-decoration: none;
+  }
+
+  .customer-ref .ref-source a:hover {
+    text-decoration: underline;
+  }
+
+  /* Gartner Section */
+  .gartner-card {
+    background: #FFFFFF;
+    border: 2px solid #FF671D;
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .gartner-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+
+  .gartner-card .tagline {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid #E0E3EA;
+    margin-top: 48px;
+  }
+
+  .footer p {
+    font-size: 13px;
+    color: #999;
+  }
+
+  .footer .confidential {
+    font-size: 11px;
+    color: #bbb;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">Executive Summary</div>
+    <h1>Grafana Cloud for The Hour Glass</h1>
+    <p class="subtitle">A unified observability platform for network, application, and cloud monitoring</p>
+    <p class="date-line">Prepared by Grafana Labs × iZeno &nbsp;|&nbsp; April 2026</p>
+  </div>
+
+  <!-- GARTNER MAGIC QUADRANT -->
+  <div class="section">
+    <div class="section-label">Industry Recognition</div>
+    <h2>Grafana Labs: A Gartner Magic Quadrant Leader</h2>
+    <p>Grafana Labs has been recognised as a <strong>Leader in the Gartner® Magic Quadrant™ for Observability Platforms for two consecutive years (2024 & 2025)</strong>. In the 2025 evaluation, Grafana Labs was ranked <strong>#1 in Completeness of Vision</strong> — the furthest right of any vendor on the axis — reflecting an industry-leading product roadmap, open-source foundation, and platform breadth.</p>
+
+    <div class="gartner-card">
+      <h3>🏆 Gartner MQ Leader — 2 Years Running</h3>
+      <p class="tagline">#1 in Completeness of Vision&nbsp;&nbsp;|&nbsp;&nbsp;Leader among 21 vendors evaluated</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="value">#1</div>
+        <div class="label">Completeness of Vision</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">4.18</div>
+        <div class="label">Cost Optimisation (out of 5)</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">4.15</div>
+        <div class="label">Platform Operations (out of 5)</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">4.5★</div>
+        <div class="label">Gartner Peer Insights</div>
+      </div>
+    </div>
+
+    <p>This recognition validates Grafana Cloud's ability to serve as a <strong>strategic, enterprise-grade observability platform</strong> — not just a dashboard or point solution, but a comprehensive system for metrics, logs, traces, profiling, alerting, and incident response.</p>
+
+    <div class="customer-ref">
+      <div class="ref-header">📖 Customer Reference — Adform</div>
+      <blockquote>"We came to the decision as a company to move to centralized services… Developers get the control they need, while still having someone who can manage the whole instance. So it was a win-win."</blockquote>
+      <p class="ref-source">— Tomas Dabašinskas, DevOps Services Delivery Manager, Adform · <a href="https://grafana.com/success/adform/" target="_blank">Read full story →</a><br>Adform consolidated 1,300+ data sources into one central Grafana observability system, running 1,400+ dashboards across 200 active users.</p>
+    </div>
+  </div>
+
+  <!-- PARTNER BANNER -->
+  <div class="partner-banner">
+    <div class="icon">🤝</div>
+    <div class="text">
+      <h3>Delivered through iZeno — a Strategic Partner to Grafana Labs</h3>
+      <p>iZeno is a Grafana Labs strategic partner across the ASEAN region, delivering implementation, migration, and managed services. As The Hour Glass's trusted technology advisor, iZeno brings deep expertise in Grafana Cloud deployment and ongoing operational support.</p>
+    </div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <div class="section">
+    <div class="section-label">Background</div>
+    <h2>The Hour Glass at a Glance</h2>
+    <p>The Hour Glass Limited (SGX: AGS) is one of Asia Pacific's leading luxury watch retailers, with over <strong>55 boutiques across 12 cities</strong> including Singapore, Kuala Lumpur, Tokyo, Sydney, and Ho Chi Minh City. Their IT estate spans e-commerce platforms (Magento, Shopify, WooCommerce), CRM (SugarCRM), data infrastructure (Snowflake, MySQL), and the network and server infrastructure connecting their boutique operations.</p>
+    <p>The Hour Glass approached iZeno with an immediate requirement for <strong>network monitoring</strong>, initially considering SolarWinds. iZeno identified the opportunity to position Grafana Cloud — not just to meet the network monitoring need, but to provide a strategic platform that can grow across The Hour Glass's entire IT estate.</p>
+  </div>
+
+  <!-- WHAT WE'VE HEARD -->
+  <div class="section">
+    <div class="section-label">Shared Understanding</div>
+    <h2>What We've Heard — Top Priorities</h2>
+
+    <div class="priority-item">
+      <span class="num">1</span>
+      <h4>Network Visibility</h4>
+      <p>Need to monitor network infrastructure across 55+ boutiques — device health, uptime, SNMP polling, and alerting when network issues arise.</p>
+    </div>
+
+    <div class="priority-item">
+      <span class="num">2</span>
+      <h4>Tool Consolidation</h4>
+      <p>Opportunity to avoid adding another point tool. A single platform for network, application, cloud, and database monitoring reduces complexity and cost.</p>
+    </div>
+
+    <div class="priority-item">
+      <span class="num">3</span>
+      <h4>Faster Incident Response</h4>
+      <p>When things break, the team needs faster detection, triage, and resolution — with clear alerting workflows and on-call routing.</p>
+    </div>
+  </div>
+
+  <!-- NETWORK MONITORING -->
+  <div class="section">
+    <div class="section-label">Capability 1</div>
+    <h2>Network Monitoring</h2>
+    <p>Grafana Cloud provides comprehensive network monitoring through <strong>Grafana Alloy</strong> — a lightweight, OpenTelemetry-compatible agent that supports SNMP polling, syslog collection, and network device discovery out of the box.</p>
+
+    <div class="card">
+      <h3>What Grafana Delivers for Network Monitoring</h3>
+      <ul class="feature-list">
+        <li><strong>SNMP integration</strong> — Poll any SNMP-enabled device (routers, switches, firewalls, APs) for interface metrics, CPU, memory, and uptime</li>
+        <li><strong>Pre-built dashboards</strong> — Network overview, interface detail, device health — ready to use on day one</li>
+        <li><strong>14 default alert rules</strong> — Interface down, high error rates, bandwidth thresholds, device unreachable</li>
+        <li><strong>Syslog collection</strong> — Aggregate network device logs alongside metrics for correlated troubleshooting</li>
+        <li><strong>Dynamic device discovery</strong> — Auto-discover devices via CIDR range scanning, no manual inventory required</li>
+        <li><strong>MIB support</strong> — Cisco, Juniper, Mikrotik, and custom MIB profiles supported</li>
+        <li><strong>Lightweight agent</strong> — Grafana Alloy runs on-prem or in cloud, minimal footprint, OpenTelemetry native</li>
+      </ul>
+    </div>
+
+    <div class="customer-ref">
+      <div class="ref-header">📖 Customer Reference — KeyCDN</div>
+      <blockquote>"SNMP monitoring was the traditional choice for network devices. People were very used to MRTG graphs, but the change to Grafana went very smoothly. They loved how they can interact with Grafana, how they can zoom in and out… What's also really nice is you have the possibility of having different sources of data. Bringing them together in one visualization had big benefits. We can link things together, which makes troubleshooting and analyzing things so much easier."</blockquote>
+      <p class="ref-source">— Sven Baumgartner, CTO, KeyCDN · <a href="https://grafana.com/success/keycdn/" target="_blank">Read full story →</a></p>
+    </div>
+  </div>
+
+  <!-- ONE PLATFORM FULL COVERAGE -->
+  <div class="section">
+    <div class="section-label">Capability 2</div>
+    <h2>One Platform, Full Coverage</h2>
+    <p>Beyond network monitoring, Grafana Cloud provides unified observability across <strong>every layer of The Hour Glass's IT estate</strong> — from network devices to e-commerce platforms to cloud infrastructure. One platform, one login, one set of dashboards.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🌐 Network & Infrastructure</h3>
+        <p>SNMP device metrics, syslog, server CPU/memory/disk, infrastructure health across all boutiques and data centres.</p>
+      </div>
+      <div class="card">
+        <h3>📱 Application Monitoring</h3>
+        <p>Monitor Magento, Shopify, WooCommerce storefronts, SugarCRM performance, API latency, and transaction health with metrics, logs, and traces.</p>
+      </div>
+      <div class="card">
+        <h3>☁️ Cloud & Database</h3>
+        <p>Native integrations for Snowflake, MySQL, AWS CloudWatch, and 700+ data sources. Monitor query performance, connection pools, and cloud resource usage.</p>
+      </div>
+      <div class="card">
+        <h3>🔍 Synthetic & Frontend</h3>
+        <p>Proactively test e-commerce user journeys from global locations. Monitor page load, Core Web Vitals, and real user experience across boutique websites.</p>
+      </div>
+    </div>
+
+    <div class="customer-ref">
+      <div class="ref-header">📖 Customer Reference — Property Finder</div>
+      <blockquote>"We scaled up our usage — in terms of both data size and software stack — while reducing costs dramatically. We restored our log and trace retention from 7 days back to 30 days. We also had enough headroom in our budget to comfortably use additional features in Grafana Cloud, such as Frontend Observability, Grafana Cloud IRM, and Synthetic Monitoring, while still paying significantly less than we did with our previous vendor."</blockquote>
+      <p class="ref-source">— Property Finder Engineering · <a href="https://grafana.com/success/property-finder/" target="_blank">Read full story →</a><br>Property Finder achieved full-stack observability and cut costs by 50%+ in just 3 months.</p>
+    </div>
+
+    <div class="customer-ref" style="margin-top: 12px;">
+      <div class="ref-header">📖 Customer Reference — MiQ</div>
+      <blockquote>"Our top priority was centralized observability. We considered Splunk, Datadog, and Logz.io. But as we evaluated end-to-end platforms, Grafana Cloud stood out for its ease of migration, low training overhead, and strong cost-to-feature ratio. In the end, it was the clear winner."</blockquote>
+      <p class="ref-source">— Ipuvi, MiQ Engineering · <a href="https://grafana.com/success/miq/" target="_blank">Read full story →</a><br>MiQ unified logs, metrics, and traces into Grafana Cloud, replacing a fragmented multi-vendor stack.</p>
+    </div>
+  </div>
+
+  <!-- ALERTING & IRM -->
+  <div class="section">
+    <div class="section-label">Capability 3</div>
+    <h2>Alerting & Incident Response Management</h2>
+    <p>Grafana Cloud IRM brings <strong>alerting, on-call management, and incident response into a single platform</strong> — eliminating the need for separate tools like PagerDuty or Opsgenie. Alerts from any data source (network, application, infrastructure) are unified into a single workflow.</p>
+
+    <div class="card">
+      <h3>Key Capabilities</h3>
+      <ul class="feature-list">
+        <li><strong>Unified alerting</strong> — Multi-signal alerts across metrics, logs, and traces from a single rule engine</li>
+        <li><strong>On-call scheduling</strong> — Rotation management, escalation chains, and multi-channel notifications (Slack, Teams, SMS, phone)</li>
+        <li><strong>Incident workflows</strong> — Declare incidents, track timelines, assign roles, and collaborate in real-time</li>
+        <li><strong>Alert grouping & deduplication</strong> — Reduce noise by grouping related alerts into a single actionable notification</li>
+        <li><strong>Post-incident review</strong> — Auto-generated timelines for root cause analysis and process improvement</li>
+      </ul>
+    </div>
+
+    <div class="customer-ref">
+      <div class="ref-header">📖 Customer Reference — SYSO (Renewable Energy)</div>
+      <blockquote>"We had 9,000 alerts last year. Those go to the network operations team and there's an escalation policy, so folks that are on-call can see the alerts come in and take action immediately. Previously, you might get three or four unique alerts for one asset. With the new alerting infrastructure in Grafana Cloud, alerts are grouped, so our operators get a single, actionable notification."</blockquote>
+      <p class="ref-source">— SYSO Operations · <a href="https://grafana.com/success/syso/" target="_blank">Read full story →</a><br>SYSO manages 100+ alerts across renewable energy assets, with Grafana Cloud streamlining escalation and on-call workflows.</p>
+    </div>
+  </div>
+
+  <!-- GRAFANA ASSISTANT -->
+  <div class="section">
+    <div class="section-label">Capability 4</div>
+    <h2>Grafana Assistant — AI-Powered Operations</h2>
+    <p>Grafana Assistant is an AI co-pilot built directly into Grafana Cloud. It analyses live telemetry, correlates signals across metrics, logs, and traces, and guides engineers to root cause — <strong>dramatically reducing Mean Time to Resolution (MTTR)</strong>.</p>
+
+    <div class="card">
+      <h3>How Grafana Assistant Accelerates Operations</h3>
+      <ul class="feature-list">
+        <li><strong>Automated investigations</strong> — Assistant proactively analyses correlated telemetry when an incident fires, surfacing probable root causes before an engineer even opens a dashboard</li>
+        <li><strong>Natural language queries</strong> — Ask questions like "why is the Singapore boutique network slow?" and get contextual answers from live data</li>
+        <li><strong>RCA report drafting</strong> — Automatically outlines root cause analysis reports using before/during/after incident data</li>
+        <li><strong>Knowledge capture</strong> — Learns from your architecture docs and past incidents, reducing reliance on tribal knowledge</li>
+        <li><strong>Accessible to all skill levels</strong> — Junior operators can resolve incidents that previously required senior engineers</li>
+      </ul>
+    </div>
+
+    <div class="customer-ref">
+      <div class="ref-header">📖 Customer Reference — Leading Digital Banking Platform</div>
+      <blockquote>"We've already helped reduce our MTTR for incidents — in some cases, from 60 minutes down to 25 — because instead of manually having to look for answers, Grafana Assistant Investigations gave us the answer right away. In the middle of an incident, that type of time difference is gold."</blockquote>
+      <p class="ref-source">— Director of Service Operations, Leading Digital Banking Platform · <a href="https://grafana.com/success/leading-digital-banking-platform-reduces-mttr-grafana-assistant-investigations/" target="_blank">Read full story →</a><br>The platform reduced MTTR by 58% and is integrating Assistant into their SEV-creation workflow for automated incident severity classification.</p>
+    </div>
+
+    <div class="customer-ref" style="margin-top: 12px;">
+      <div class="ref-header">📖 Customer Reference — ASOS (Global Retail)</div>
+      <blockquote>"We are definitely able to react to incidents as and when they happen. There are alerts set up for many of our customer-facing journeys — the common journeys that customers will perform on our website. If any of those journeys aren't working as expected, our first-line support and platform teams get alerts. We know pretty instantly as soon as something is wrong."</blockquote>
+      <p class="ref-source">— Dylan Morley, Lead Principal Engineer, ASOS · <a href="https://grafana.com/success/asos/" target="_blank">Read full story →</a><br>ASOS — an online fashion retailer with 23M+ active customers — uses Grafana Cloud for real-time observability across customer-facing journeys.</p>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="section">
+    <div class="section-label">Trusted at Scale</div>
+    <h2>Grafana Cloud in Numbers</h2>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="value">25M+</div>
+        <div class="label">Global Users</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">5,000+</div>
+        <div class="label">Customers</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">91%</div>
+        <div class="label">Recommend to Peers</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">700+</div>
+        <div class="label">Data Source Integrations</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Prepared by <strong>Grafana Labs</strong> in partnership with <strong>iZeno</strong> for The Hour Glass leadership team.</p>
+    <p class="confidential">Confidential — April 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
